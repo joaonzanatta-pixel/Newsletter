@@ -1,0 +1,130 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color: #121212;
+  --container-bg: #1e1e1e;
+  --primary-color: #bb86fc;
+  --secondary-color: #03dac6;
+  --text-primary: #e1e1e1;
+  --text-secondary: #b0b0b0;
+  --border-color: #2c2c2c;
+  --input-bg: #2c2c2c;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+body {
+
+    font-family: sans-serif;
+    background-color: var(--bg-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary);
+}
+
+.signup-container {
+
+    background-color: var(--container-bg);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    border: 1px solid var(--border-color);
+   
+}
+
+.icon-container {
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+h2 {
+
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+p {
+
+    font-size: 0,95rem;
+    color: var(--text-secondary);
+    line-height: 1.5em;
+    margin-bottom: 1.5rem;
+    
+} 
+
+.input-group { 
+    margin-bottom: 1rem;
+    position: relative; /* Essencial para o ícone se prender aqui */
+    width: 100%;
+}
+
+/* 1. CORREÇÃO: Você tinha escrito .input-group i, mas no seletor 
+   do topo você usou .icon-group. Vamos padronizar: */
+.input-group i {
+    position: absolute;
+    left: 12px;
+    top: 50%; /* Centraliza exatamente no meio vertical */
+    transform: translateY(-50%); /* Ajuste fino para o centro real */
+    color: var(--text-secondary);
+    z-index: 2; /* Garante que fique acima do fundo do input */
+}
+
+input {
+    width: 100%;
+    /* O padding-left de 2.5rem é o que impede o texto de bater no ícone */
+    padding: 0.85rem 0.85rem 0.85rem 2.5rem; 
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px; /* Dica: arredondar ajuda no visual moderno */
+    color: var(--text-primary);
+    font-size: 1rem;
+    /* 2. CORREÇÃO: Faltava o 's' em 0.3s */
+    transition: all 0.3s ease; 
+}
+
+/* Efeito de foco para um ecossistema digital moderno */
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(187, 134, 252, 0.2);
+}
+
+input::placeholder {
+
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+
+button {
+
+    width: 100%;
+    padding: 0.85rem;
+    background-color: var(--primary-color);
+    color: black;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    
+    transform: translateY(-5px); 
+}
